@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app-page">
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="icon-pencil"></i></div>
+        <span class="brand-name">TRACE</span>
+      </div>
+
+      <nav class="nav">
+        <a href="#/dashboard" class="nav-link" data-link>
+          <i class="fa-solid fa-house"></i><span>Dashboard</span>
+        </a>
+        <a href="#/tasks" class="nav-link" data-link>
+          <i class="fa-solid fa-file-lines"></i><span>Tasks</span>
+        </a>
+        <a href="#/subjects" class="nav-link" data-link>
+          <i class="fa-solid fa-book-open"></i><span>Subjects</span>
+        </a>
+      </nav>
+
+      <button id="logout-btn" class="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+      </button>
+    </aside>
+
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view">
+        <header class="page-header">
+          <h1>Welcome back, <span id="welcomeName"></span>!</h1>
+          <p>Stay on track with your academic goals!</p>
+        </header>
+
+        <div class="dashboard-grid">
+          <div class="stats">
+            <article class="stat-card stat-pending">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <div class="stat-text"><strong id="statPending">0</strong><span>Pendings</span></div>
+            </article>
+            <article class="stat-card stat-overdue">
+              <i class="fa-regular fa-clock"></i>
+              <div class="stat-text"><strong id="statOverdue">0</strong><span>Overdue</span></div>
+            </article>
+            <article class="stat-card stat-completed">
+              <i class="fa-solid fa-square-check"></i>
+              <div class="stat-text"><strong id="statCompleted">0</strong><span>Completed</span></div>
+            </article>
+            <article class="stat-card stat-total">
+              <i class="fa-solid fa-clipboard-list"></i>
+              <div class="stat-text"><strong id="statTotal">0</strong><span>Total Activities</span></div>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Upcoming Deadlines</h2>
+              <a href="#/tasks" class="panel-link">View Tasks &rarr;</a>
+            </div>
+            <ul id="deadlineList" class="deadline-list"></ul>
+          </section>
+        </div>
+      </section>
+
+    <!-- TASKS -->
+    <section id="view-tasks" class="view">
+    <header class="view-header">
+        <h1 class="view-title">Current Tasks</h1>
+        <div class="header-actions">
+        <button id="addTaskBtn" class="btn-icon btn-blue" type="button" aria-label="Add task" title="Add task">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+        <button id="deleteTaskModeBtn" class="btn-icon btn-red" type="button" aria-label="Delete a task" aria-pressed="false" title="Delete a task">
+            <i class="fa-solid fa-trash-can"></i>
+        </button>
+        </div>
+    </header>
+
+    <p id="deleteTaskHint" class="delete-hint" hidden>Select a task to delete it.</p>
+
+    <div class="tasks-table">
+        <div class="tasks-head">
+        <span aria-hidden="true"></span>
+        <span>Name</span>
+        <span>Subject</span>
+        <span>Deadline</span>
+        <span>Status</span>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+    </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section id="view-subjects" class="view">
+    <header class="view-header">
+        <h1 class="view-title">My Subjects</h1>
+        <div class="header-actions">
+        <button id="addSubjectBtn" class="btn-icon btn-blue" type="button" aria-label="Add subject" title="Add subject">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+        <button id="deleteModeBtn" class="btn-icon btn-red" type="button" aria-label="Delete a subject" aria-pressed="false" title="Delete a subject">
+            <i class="fa-solid fa-trash-can"></i>
+        </button>
+        </div>
+    </header>
+
+    <p id="deleteHint" class="delete-hint" hidden>Select a subject to delete it.</p>
+
+    <div class="subjects-table">
+        <div class="subjects-head">
+        <span>Subject Name</span>
+        <span>Pendings</span>
+        <span>Completed</span>
+        <span>Overdue</span>
+        </div>
+        <ul id="subjectList" class="subject-list"></ul>
+    </div>
+    </section>
+
+    </main>
+  </div>
+
+    <!-- Add subject modal -->
+    <dialog id="addSubjectDialog" class="modal">
+    <form id="addSubjectForm" class="modal-card" novalidate>
+        <button type="button" id="closeAddSubject" class="modal-close" aria-label="Close">X</button>
+        <h2>Add a Subject</h2>
+
+        <div class="modal-row">
+        <label for="subjectNameInput">Subject Name:</label>
+        <input type="text" id="subjectNameInput" name="subject_name" maxlength="100" autocomplete="off">
+        </div>
+
+        <p id="addSubjectError" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" id="addSubjectSubmit" class="btn-primary">Done</button>
+    </form>
+    </dialog>
+
+    <!-- Delete subject confirmation -->
+    <dialog id="deleteSubjectDialog" class="modal">
+    <div class="modal-card">
+        <h2>Delete subject?</h2>
+        <p id="deleteMessage" class="modal-message"></p>
+        <div class="modal-actions">
+        <button type="button" id="cancelDelete" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirmDelete" class="btn-danger">Delete</button>
+        </div>
+    </div>
+    </dialog>
+
+    <!-- Add task modal -->
+    <dialog id="addTaskDialog" class="modal">
+    <form id="addTaskForm" class="modal-card" novalidate>
+        <button type="button" id="closeAddTask" class="modal-close" aria-label="Close">X</button>
+        <h2>Add Another Task</h2>
+
+        <div class="modal-grid">
+        <label for="taskNameInput">Activity Name:</label>
+        <input type="text" id="taskNameInput" name="task_name" maxlength="150" autocomplete="off">
+
+        <label for="taskSubjectSelect">Subject:</label>
+        <select id="taskSubjectSelect" name="subject_id"></select>
+
+        <label for="taskDeadlineInput">Deadline:</label>
+        <input type="date" id="taskDeadlineInput" name="deadline">
+        </div>
+
+        <p id="addTaskError" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" id="addTaskSubmit" class="btn-primary">Done</button>
+    </form>
+    </dialog>
+
+    <!-- Delete task confirmation -->
+    <dialog id="deleteTaskDialog" class="modal">
+    <div class="modal-card">
+        <h2>Delete task?</h2>
+        <p id="deleteTaskMessage" class="modal-message"></p>
+        <div class="modal-actions">
+        <button type="button" id="cancelDeleteTask" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirmDeleteTask" class="btn-danger">Delete</button>
+        </div>
+    </div>
+    </dialog>
+
+  <script src="/private-assets/app.js"></script>
+</body>
+</html>

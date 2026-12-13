@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trace | Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-container">
+
+    <div class="logo-circle">
+      <i class="icon-pencil"></i>
+    </div>
+
+    <h1 class="auth-title" id="authTitle">Welcome to Trace!</h1>
+
+    <form id="loginForm" class="auth-card">
+      <div class="form-row">
+        <label for="loginUsername">Username:</label>
+        <input type="text" id="loginUsername" name="username" autocomplete="username" required>
+      </div>
+
+      <div class="form-row">
+        <label for="loginPassword">Password:</label>
+        <input type="password" id="loginPassword" name="password" autocomplete="current-password" required>
+      </div>
+
+      <p id="loginError" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn-primary">Login</button>
+
+      <p class="auth-switch">
+        No account? <a href="#" id="showRegister">Register</a>
+      </p>
+    </form>
+
+    <form id="registerForm" class="auth-card" hidden>
+      <div class="form-row">
+        <label for="registerUsername">Username:</label>
+        <input type="text" id="registerUsername" name="username" autocomplete="username" maxlength="50" required>
+      </div>
+
+      <div class="form-row">
+        <label for="registerPassword">Password:</label>
+        <input type="password" id="registerPassword" name="password" autocomplete="new-password" minlength="6" required>
+      </div>
+
+      <div class="form-row">
+        <label for="registerConfirm">Confirm:</label>
+        <input type="password" id="registerConfirm" name="confirm" autocomplete="new-password" required>
+      </div>
+
+      <p id="registerError" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn-primary">Register</button>
+
+      <p class="auth-switch">
+        Have an account? <a href="#" id="showLogin">Login</a>
+      </p>
+    </form>
+
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
